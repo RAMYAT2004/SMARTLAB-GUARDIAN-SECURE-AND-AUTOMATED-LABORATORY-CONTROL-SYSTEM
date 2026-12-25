@@ -1,0 +1,60 @@
+delay.c
+/*
+ * File Name: delay.c
+ * Description: Source file containing software delay functions
+ *              to generate delays in microseconds, milliseconds,
+ *              and seconds.
+ */
+
+#include "types.h"  // Includes user-defined data types such as u32.
+
+
+/* Generates a delay in microseconds.
+
+   Argument:
+   dlyUS - Required delay in microseconds.
+
+   At CCLK = 60 MHz, the loop uses approximately
+   12 iterations for each microsecond.
+
+   No return value. */
+void delay_us(u32 dlyUS)
+{
+    // Multiplies the required delay by 12 to obtain loop iterations.
+    // Approximate delay: 1 microsecond per 12 iterations at 60 MHz.
+    for(dlyUS *= 12; dlyUS > 0; dlyUS--);
+}
+
+
+/* Generates a delay in milliseconds.
+
+   Argument:
+   dlyMS - Required delay in milliseconds.
+
+   At CCLK = 60 MHz, the loop uses approximately
+   12,000 iterations for each millisecond.
+
+   No return value. */
+void delay_ms(u32 dlyMS)
+{
+    // Multiplies the required delay by 12,000 to obtain loop iterations.
+    // Approximate delay: 1 millisecond per 12,000 iterations at 60 MHz.
+    for(dlyMS *= 12000; dlyMS > 0; dlyMS--);
+}
+
+
+/* Generates a delay in seconds.
+
+   Argument:
+   dlyS - Required delay in seconds.
+
+   At CCLK = 60 MHz, the loop uses approximately
+   12,000,000 iterations for each second.
+
+   No return value. */
+void delay_s(u32 dlyS)
+{
+    // Multiplies the required delay by 12,000,000 to obtain loop iterations.
+    // Approximate delay: 1 second per 12,000,000 iterations at 60 MHz.
+    for(dlyS *= 12000000; dlyS > 0; dlyS--);
+}
