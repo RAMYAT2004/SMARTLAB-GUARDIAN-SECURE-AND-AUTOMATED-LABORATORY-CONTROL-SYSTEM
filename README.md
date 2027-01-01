@@ -5,7 +5,7 @@
 
 ## PROJECT POSTER
 
-![Smart Lab Guardian Poster](Images/Poster/Smart%20Lab%20Guardian_%20Secure%20Laboratory%20Control%20Poster.png)
+![Smart Lab Guardian Poster](Images/Poster/Smart_Lab_Guardian_Poster.jpg)
 
 ---
 
@@ -66,7 +66,7 @@ This project demonstrates the integration of multiple embedded peripherals into 
 
 The LPC2148 acts as the central controller and communicates with the keypad, LCD, RTC, IR receiver, LEDs, buzzer and external interrupt pins.
 
-![System Block Diagram](Images/Block_Diagrams/BlockDiagram.png)
+![System Block Diagram](Images/Block_Diagrams/BlockDiagram.jpg)
 
 ---
 
@@ -74,7 +74,7 @@ The LPC2148 acts as the central controller and communicates with the keypad, LCD
 
 The flowchart illustrates the overall operation of the Smart Lab Guardian system, starting from initialization and password authentication to RTC operations, IR remote control and emergency indication.
 
-![System Flowchart](Images/FlowCharts/FlowChart.png)
+![System Flowchart](Images/FlowCharts/FlowChart.jpg)
 
 ---
 
@@ -267,10 +267,10 @@ SMART-LAB-GUARDIAN/
 │
 ├── Images/
 │   ├── Block_Diagrams/
-│   │   └── BlockDiagram.png
+│   │   └── BlockDiagram.jpg
 │   │
 │   ├── FlowCharts/
-│   │   └── FlowChart.png
+│   │   └── FlowChart.jpg
 │   │
 │   ├── Hardware/
 │   │   └── Hardware_Setup.jpeg
@@ -294,7 +294,7 @@ SMART-LAB-GUARDIAN/
 │   │       └── TSOP-Light2_ON.jpeg
 │   │
 │   └── Poster/
-│       └── Smart Lab Guardian_ Secure Laboratory Control Poster.png
+│       └── Smart_Lab_Guardian_Poster.jpg
 │
 └── README.md
 ```
