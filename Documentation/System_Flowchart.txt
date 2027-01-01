@@ -1,0 +1,71 @@
+SMART LAB GUARDIAN
+SYSTEM FLOWCHART
+
+1. SYSTEM INITIALIZATION
+
+The LPC2148 ARM7 microcontroller is the main controller of the system. Initially, it initializes all the required peripherals, including the LCD, 4x4 matrix keypad, internal RTC, TSOP1738 infrared receiver, RC5 module, external interrupts, LEDs and buzzer.
+
+2. WELCOME MESSAGE
+
+After successful initialization, the system displays a welcome message on the LCD to indicate that the system is ready for operation.
+
+3. PASSWORD AUTHENTICATION
+
+The user is prompted to enter a password using the 4x4 matrix keypad. The entered password is compared with the predefined password stored in the program.
+
+If the password is incorrect, an invalid password message is displayed, and the user is prompted to enter the password again.
+
+If the password is correct, the system proceeds to the next operation.
+
+4. RTC INFORMATION DISPLAY
+
+After successful password authentication, the LPC2148 reads the current time, date and weekday from the internal Real-Time Clock (RTC).
+
+The retrieved information is displayed on the LCD for monitoring.
+
+5. MAIN OPERATION LOOP
+
+After displaying the RTC information, the system enters the main operation loop. It continuously monitors external interrupt requests and infrared remote-control signals.
+
+6. EXTERNAL INTERRUPT OPERATION
+
+The system uses two external interrupts to perform different operations.
+
+- EINT0 (P0.1) – Emergency Operation:
+
+When EINT0 is triggered, the emergency interrupt service routine sets an emergency flag. The main program detects the flag and executes the emergency handling routine. The LED outputs are turned OFF, an emergency message is displayed on the LCD, and the buzzer is activated temporarily to provide an audible indication.
+
+- EINT1 (P0.3) – RTC Editing Operation:
+
+When EINT1 is triggered, the RTC interrupt service routine sets an RTC editing flag. The main program detects this flag and opens the RTC editing menu. The user can select the required option and modify the time and date using the keypad.
+
+7. INFRARED SIGNAL RECEPTION
+
+The TSOP1738 infrared receiver receives signals transmitted by a compatible infrared remote control. The received signals are passed to the LPC2148 for RC5 protocol decoding.
+
+8. RC5 COMMAND DECODING
+
+The RC5 module decodes the received infrared signals and extracts the corresponding command information.
+
+Based on the decoded command, the system identifies the required LED operation.
+
+9. LED CONTROL
+
+The LED outputs are controlled according to the received remote-control commands.
+
+- Command 1: LED1 is turned ON.
+- Command 2: LED1 is turned OFF.
+- Command 3: LED2 is turned ON.
+- Command 4: LED2 is turned OFF.
+
+If an invalid command is received, the corresponding LED operation is not performed.
+
+10. SYSTEM MONITORING
+
+After processing the external interrupt requests and infrared remote-control commands, the system continues monitoring the inputs through the main operation loop.
+
+This process repeats until the system is powered OFF.
+
+CONCLUSION
+
+The system flowchart represents the complete operation of the Smart Lab Guardian project, starting from system initialization and password authentication to RTC monitoring, infrared remote-controlled LED operation and emergency indication. The LPC2148 microcontroller coordinates all the operations and provides centralized control of the connected peripherals.

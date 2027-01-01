@@ -1,0 +1,114 @@
+SMART LAB GUARDIAN
+TESTING AND VERIFICATION
+
+1. INTRODUCTION
+
+Testing and verification are performed to check the functionality of the different modules integrated into the Smart Lab Guardian system.
+
+Each hardware component and software module should be tested individually and then verified as part of the complete system.
+
+2. MODULE TESTING
+
+2.1 LCD TESTING
+
+Objective:
+To verify the proper operation of the LCD display.
+
+Verification:
+- Check whether the LCD initializes correctly.
+- Verify the display of welcome messages.
+- Check password prompts and menu options.
+- Verify the display of RTC information.
+- Check the emergency message display.
+
+2.2 KEYPAD TESTING
+
+Objective:
+To verify the operation of the 4x4 matrix keypad.
+
+Verification:
+- Check whether all keypad buttons are detected.
+- Verify password entry.
+- Check keypad input during RTC configuration.
+
+2.3 RTC TESTING
+
+Objective:
+To verify the internal RTC operation.
+
+Verification:
+- Check time initialization.
+- Verify time and date display.
+- Check weekday information.
+- Verify RTC modification through the editing menu.
+
+2.4 INFRARED RECEIVER TESTING
+
+Objective:
+To verify infrared signal reception and RC5 decoding.
+
+Verification:
+- Check whether the TSOP1738 receives remote signals.
+- Verify the RC5 decoding operation.
+- Check whether the correct command is identified.
+
+2.5 LED TESTING
+
+Objective:
+To verify LED output control.
+
+Verification:
+- Check LED1 ON and OFF operations.
+- Check LED2 ON and OFF operations.
+- Verify LED operation through the corresponding remote commands.
+
+2.6 EXTERNAL INTERRUPT TESTING
+
+Objective:
+To verify the external interrupt operations.
+
+Verification:
+- Trigger EINT0 and check the emergency indication routine.
+- Trigger EINT1 and check whether the RTC editing menu opens.
+
+2.7 BUZZER TESTING
+
+Objective:
+To verify the buzzer operation.
+
+Verification:
+- Trigger the emergency operation.
+- Check whether the buzzer is activated.
+- Verify that the buzzer is turned OFF after the temporary indication.
+
+3. INTEGRATION TESTING
+
+After individual module testing, all modules should be integrated and tested together.
+
+The following operations should be verified:
+
+- System initialization.
+- Password authentication.
+- RTC information display.
+- RTC editing using EINT1.
+- Infrared remote command reception.
+- RC5 command decoding.
+- LED control based on decoded commands.
+- Emergency indication using EINT0.
+
+4. EXPECTED RESULTS
+
+The expected system behaviour is:
+
+- The LCD displays the welcome message after initialization.
+- The keypad accepts password input.
+- Correct password entry allows the program to proceed.
+- RTC information is displayed on the LCD.
+- EINT1 opens the RTC editing menu.
+- Infrared remote commands control the corresponding LEDs.
+- EINT0 activates the emergency indication routine.
+- The buzzer provides temporary audible indication during an emergency.
+
+5. CONCLUSION
+
+Testing and verification help identify hardware interfacing problems, software errors and communication issues. Individual and integration testing ensure that the different modules work together as intended.

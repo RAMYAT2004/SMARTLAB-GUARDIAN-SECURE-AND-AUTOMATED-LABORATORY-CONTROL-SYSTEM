@@ -1,0 +1,47 @@
+SMART LAB GUARDIAN
+Secure and Automated Laboratory Control System Using LPC2148
+
+1. INTRODUCTION
+
+Smart Lab Guardian is an embedded system developed using the LPC2148 ARM7 microcontroller. The main objective of this project is to provide a controlled and monitored laboratory environment using password authentication, Real-Time Clock (RTC), infrared remote control and external interrupt-based operations.
+
+The system integrates multiple peripherals such as a 4x4 matrix keypad, LCD display, TSOP1738 infrared receiver, infrared remote control, LEDs and buzzer.
+
+2. OBJECTIVES
+
+- To provide password-based user authentication.
+- To display current time, date and weekday using the internal RTC.
+- To allow RTC settings to be modified through an external interrupt.
+- To control LED outputs using an infrared remote control.
+- To implement an emergency indication mechanism using an external interrupt.
+- To demonstrate the interfacing of multiple embedded peripherals with the LPC2148 microcontroller.
+
+3. SYSTEM DESCRIPTION
+
+The LPC2148 acts as the central controller of the system.
+
+Initially, the system initializes the required peripherals and displays a welcome message on the LCD. The user enters a password through the matrix keypad.
+
+After successful password authentication, the system displays the RTC information on the LCD.
+
+The infrared receiver receives signals from a compatible remote control. The RC5 protocol module decodes the received signals and identifies the corresponding command. Based on the decoded command, LED1 and LED2 are switched ON or OFF.
+
+The system also provides two external interrupt operations:
+- EINT0 is used to request emergency shutdown indication.
+- EINT1 is used to open the RTC editing menu.
+
+During an emergency request, the system displays an emergency message, controls the LED outputs and activates the buzzer temporarily.
+
+4. MAIN FEATURES
+
+- Password-based authentication.
+- RTC-based time and date display.
+- RTC configuration through external interrupt.
+- RC5 infrared remote communication.
+- Remote-controlled LED operation.
+- Emergency indication using external interrupt.
+- LCD-based user interaction.
+
+5. CONCLUSION
+
+Smart Lab Guardian demonstrates the integration of different embedded system peripherals using the LPC2148 microcontroller. It provides a practical implementation of authentication, time monitoring, remote-controlled output operation and emergency indication.

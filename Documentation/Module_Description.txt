@@ -1,0 +1,100 @@
+SMART LAB GUARDIAN
+MODULE DESCRIPTION
+
+1. MAIN MODULE (main.c)
+
+The main module controls the overall operation of the project.
+
+Functions:
+- Initializes all required peripherals.
+- Displays the welcome message.
+- Handles password authentication.
+- Reads and displays RTC information.
+- Checks external interrupt flags.
+- Processes decoded RC5 commands.
+- Controls LED outputs.
+- Calls the emergency handling routine when required.
+
+2. RTC MODULE (rtc.c)
+
+The RTC module handles the internal Real-Time Clock of the LPC2148.
+
+Functions:
+- Initializes the RTC.
+- Configures time and date.
+- Reads the current time.
+- Reads the current date.
+- Provides RTC information to the main program.
+
+3. RTC INTERRUPT MODULE (rtc_interrupt.c)
+
+This module handles the RTC-related interrupt request.
+
+Functions:
+- Provides RTC editing menu operations.
+- Allows the user to modify RTC settings.
+- Uses keypad input for entering time and date values.
+
+4. EXTERNAL INTERRUPT MODULE (eint.c)
+
+This module configures and handles external interrupts.
+
+Functions:
+- Configures EINT0 and EINT1.
+- Registers the corresponding interrupt service routines.
+- EINT0 requests emergency operation.
+- EINT1 requests RTC editing operation.
+
+5. SHUTDOWN MODULE (shutdown.c)
+
+This module handles the emergency indication operation.
+
+Functions:
+- Turns OFF LED outputs.
+- Displays an emergency message.
+- Activates the buzzer temporarily.
+- Turns OFF the buzzer after the indication.
+
+6. RC5 MODULE (rc5.c)
+
+This module handles infrared signal reception and RC5 protocol decoding.
+
+Functions:
+- Reads the signal received from the TSOP1738 receiver.
+- Decodes the RC5 protocol.
+- Extracts address and command information.
+- Provides decoded command information to the main program.
+
+7. KEYPAD MODULE (kpm.c)
+
+This module handles the 4x4 matrix keypad.
+
+Functions:
+- Scans keypad rows and columns.
+- Detects key presses.
+- Returns the pressed key to the main program.
+- Supports password entry and RTC configuration.
+
+8. LCD MODULE (lcd.c)
+
+This module handles LCD interfacing.
+
+Functions:
+- Initializes the LCD.
+- Displays characters and strings.
+- Displays password prompts.
+- Displays RTC information.
+- Displays menu options and emergency messages.
+
+9. DELAY MODULE (delay.c)
+
+This module provides delay functions used throughout the project.
+
+Functions:
+- Generates required time delays.
+- Supports LCD operations.
+- Supports keypad scanning and other timing-dependent operations.
+
+CONCLUSION
+
+Each module performs a specific operation. All modules work together through the main program to implement the complete Smart Lab Guardian system.

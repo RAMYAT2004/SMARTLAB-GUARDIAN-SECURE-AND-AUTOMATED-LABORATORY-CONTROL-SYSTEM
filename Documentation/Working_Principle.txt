@@ -1,0 +1,79 @@
+SMART LAB GUARDIAN
+WORKING PRINCIPLE
+
+1. SYSTEM INITIALIZATION
+
+When the system is powered ON, the LPC2148 microcontroller initializes all the required peripherals.
+
+The initialization includes:
+- LCD initialization.
+- Keypad initialization.
+- RTC initialization.
+- Infrared receiver and RC5 module initialization.
+- External interrupt configuration.
+- LED and buzzer configuration.
+
+After initialization, a welcome message is displayed on the LCD.
+
+2. PASSWORD AUTHENTICATION
+
+The user is prompted to enter a password using the 4x4 matrix keypad.
+
+The entered password is compared with the predefined password stored in the program.
+
+If the entered password is correct, the system proceeds to the next operation.
+
+If the password is incorrect, access is not granted and the user is prompted to enter the password again.
+
+3. RTC OPERATION
+
+After successful authentication, the system reads the current time, date and weekday from the internal RTC of the LPC2148.
+
+The RTC information is displayed on the LCD.
+
+The RTC editing menu can be accessed using EINT1. The user can modify the required time and date settings through the keypad.
+
+4. INFRARED REMOTE OPERATION
+
+The TSOP1738 infrared receiver receives signals transmitted by a compatible infrared remote control.
+
+The received signal is processed by the RC5 decoding module.
+
+The RC5 module identifies the address and command information from the received signal.
+
+Based on the decoded command, the corresponding LED operation is performed.
+
+The remote commands used in the current implementation are:
+
+Command 1 - LED1 ON
+Command 2 - LED1 OFF
+Command 3 - LED2 ON
+Command 4 - LED2 OFF
+
+5. EMERGENCY OPERATION
+
+EINT0 is used to request an emergency operation.
+
+When the external interrupt is triggered, the Emergency_ISR() function sets the emergency flag.
+
+The main program checks this flag and executes the emergency handling routine.
+
+The shutdown routine:
+- Turns OFF the LED outputs.
+- Displays an emergency message on the LCD.
+- Activates the buzzer temporarily.
+- Turns OFF the buzzer after the indication.
+
+6. RTC EDITING OPERATION
+
+EINT1 is used to request access to the RTC editing menu.
+
+When EINT1 is triggered, the RTC_Menu_ISR() function sets the RTC editing flag.
+
+The main program checks this flag and opens the RTC editing menu.
+
+The user can select the required RTC settings and enter the values through the keypad.
+
+7. CONCLUSION
+
+The system works by combining password authentication, RTC monitoring, infrared communication and external interrupt handling. The LPC2148 coordinates all these operations and controls the connected peripherals.

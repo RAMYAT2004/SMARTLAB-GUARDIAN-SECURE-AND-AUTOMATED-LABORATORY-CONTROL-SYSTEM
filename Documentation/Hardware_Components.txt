@@ -1,0 +1,49 @@
+SMART LAB GUARDIAN
+HARDWARE COMPONENTS
+
+1. LPC2148 ARM7 MICROCONTROLLER
+
+The LPC2148 is the main controller of the project. It coordinates all the connected peripherals, including the RTC, LCD, keypad, infrared receiver, external interrupts, LEDs and buzzer.
+
+2. REAL-TIME CLOCK (RTC)
+
+The internal RTC maintains the current time, date and weekday. It provides time and calendar information, which is displayed on the LCD. The RTC settings can be modified through the RTC editing menu.
+
+3. TSOP1738 INFRARED RECEIVER
+
+The TSOP1738 receives infrared signals transmitted by a compatible remote control. The received signals are passed to the microcontroller for RC5 protocol decoding.
+
+4. INFRARED REMOTE CONTROL
+
+The remote control sends commands to operate the LED outputs. The RC5 module decodes the received commands and identifies the corresponding operation.
+
+5. 4x4 MATRIX KEYPAD
+
+The keypad provides user input for password authentication and RTC configuration. It is also used to enter numerical values while editing the RTC settings.
+
+6. LCD DISPLAY
+
+The LCD displays welcome messages, password prompts, current time, date, weekday, menu options, remote-control status and emergency messages.
+
+7. LED1 AND LED2
+
+Two LEDs represent the controlled laboratory output indicators. Their ON and OFF states are controlled through commands received from the infrared remote control.
+
+8. EXTERNAL INTERRUPTS (EINT0 AND EINT1)
+
+External interrupts provide hardware-triggered operations through external switches.
+
+- EINT0 (P0.1): Requests emergency shutdown indication.
+- EINT1 (P0.3): Opens the RTC editing menu.
+
+9. BUZZER
+
+The buzzer provides an audible indication during an emergency condition. It is activated temporarily by the emergency handling routine.
+
+10. RESISTORS AND CONNECTING WIRES
+
+Resistors and connecting wires are used for proper circuit connections, signal interfacing and component operation.
+
+CONCLUSION
+
+These hardware components work together with the LPC2148 microcontroller to implement password-based access, RTC monitoring and configuration, infrared remote-controlled LED operation and emergency indication. The project demonstrates the integration of multiple embedded peripherals into a centralized laboratory control system.

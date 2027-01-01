@@ -1,0 +1,91 @@
+SMART LAB GUARDIAN
+SYSTEM ARCHITECTURE
+
+1. INTRODUCTION
+
+The system architecture describes the organization and interaction of different hardware and software modules used in the Smart Lab Guardian project.
+
+The LPC2148 ARM7 microcontroller acts as the central processing unit and controls the connected peripherals.
+
+2. HARDWARE ARCHITECTURE
+
+The hardware architecture consists of the following components:
+
+- LPC2148 ARM7 Microcontroller
+- Internal Real-Time Clock
+- 4x4 Matrix Keypad
+- LCD Display
+- TSOP1738 Infrared Receiver
+- Infrared Remote Control
+- LED1 and LED2
+- External Interrupt Switches
+- Buzzer
+
+3. HARDWARE INTERFACING
+
+The peripherals are interfaced with the LPC2148 as follows:
+
+- LCD: Connected to the microcontroller for displaying information.
+- Keypad: Connected through GPIO pins for user input.
+- RTC: Uses the internal RTC peripheral of the LPC2148.
+- TSOP1738: Connected to P0.20 for infrared signal reception.
+- LED1: Connected to P0.4.
+- LED2: Connected to P0.5.
+- Buzzer: Connected to P0.6.
+- EINT0: Connected to P0.1 for emergency operation.
+- EINT1: Connected to P0.3 for RTC editing menu access.
+
+4. SOFTWARE ARCHITECTURE
+
+The software is divided into different modules:
+
+- Main Control Module
+- RTC Module
+- RTC Interrupt Module
+- External Interrupt Module
+- Shutdown Module
+- RC5 Decoding Module
+- Keypad Module
+- LCD Module
+- Delay Module
+
+5. SYSTEM OPERATION
+
+The main program initializes all the peripherals and controls the overall system operation.
+
+The keypad module handles password input and RTC configuration.
+
+The RTC module provides time and date information.
+
+The RC5 module receives and decodes infrared remote commands.
+
+The external interrupt module handles emergency and RTC editing requests.
+
+The shutdown module performs the emergency indication operation.
+
+The LCD module displays the system status and user messages.
+
+6. ARCHITECTURE SUMMARY
+
+The LPC2148 acts as the central controller.
+
+INPUT DEVICES:
+- 4x4 Matrix Keypad
+- Infrared Remote Control
+- External Interrupt Switches
+
+PROCESSING UNIT:
+- LPC2148 ARM7 Microcontroller
+
+INTERNAL PERIPHERAL:
+- Real-Time Clock
+
+OUTPUT DEVICES:
+- LCD Display
+- LED1
+- LED2
+- Buzzer
+
+CONCLUSION
+
+The system architecture provides a modular design in which each peripheral performs a specific function. The LPC2148 coordinates all the modules to achieve the required system operation.
